@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="transition-colors duration-300">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script defer src="weatherdashboard.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white min-h-screen">
+
+<div class="max-w-5xl mx-auto p-5">
+
+    <div class="flex justify-end mb-4">
+        <button id="themeBtn"
+            class="px-4 py-2 rounded-lg bg-gray-800 text-white dark:bg-yellow-400 dark:text-black transition">
+            🌕
+        </button>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <input type="text" id="cityInput"
+            placeholder="Enter city name..."
+            class="flex-1 px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500 text-black dark:bg-black text-white">
+
+        <button id="searchBtn"
+            class="px-6 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">
+            Search
+        </button>
+    </div>
+
+    <div id="loading" class="hidden flex justify-center my-6">
+        <div class="w-10 h-10 border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
+    </div>
+
+    <div id="errorMsg" class="hidden text-red-500 mb-4 font-semibold"></div>
+
+    <div id="weatherCard"
+        class="hidden bg-white dark:bg-gray-800 shadow-lg rounded-xl p-6 mb-6 transition">
+    </div>
+
+    <div id="forecastContainer"
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-8">
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-6">
+        <h3 class="text-lg font-bold mb-3">Favorites</h3>
+        <div id="favoritesList" class="space-y-2"></div>
+    </div>
+
+</div>
+
+
+</body>
+</html>
